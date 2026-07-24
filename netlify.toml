@@ -1,7 +1,0 @@
-[build]
-publish = "web"
-
-[functions]
-directory = "netlify/functions"
-included_files = ["inventory_data.csv"]
-
