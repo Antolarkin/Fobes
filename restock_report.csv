@@ -1,0 +1,7 @@
+item_id,item_name,category,current_quantity,reorder_threshold,target_stock,priority,suggested_reorder_qty,status_note
+SKU-1002,Mechanical Keyboard,Peripherals,8,10,25,LOW,17,⚡ Below threshold.
+SKU-1003,USB-C Hub 7-in-1,Accessories,2,15,30,CRITICAL,28,🔥 Severe low stock (<25% threshold).
+SKU-1004,Dual Monitor Arm,Furniture,0,5,15,CRITICAL,15,🚨 OUT OF STOCK!
+SKU-1005,Noise Cancelling Headphones,Audio,-3,8,20,CRITICAL,23,⚠️ Stock negative (-3). Discrepancy or damaged units.
+SKU-1006,HDMI Cable 6ft,Cables,5,20,40,CRITICAL,35,🔥 Severe low stock (<25% threshold).
+SKU-1010,4K Webcam with Mic,Video,4,12,25,LOW,21,⚡ Below threshold.

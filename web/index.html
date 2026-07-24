@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockPulse AI | Advanced Inventory & Restock Command Center</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">📦</div>
+                <div class="brand-title">
+                    <h2>StockPulse AI</h2>
+                    <span>Backend Job v2.5</span>
+                </div>
+            </div>
+
+            <nav class="nav-group">
+                <button class="nav-link active" id="nav-dashboard">
+                    <span class="icon">📊</span> Overview Dashboard
+                </button>
+                <button class="nav-link" id="nav-table">
+                    <span class="icon">📋</span> Restock Report
+                </button>
+                <button class="nav-link" id="nav-anomalies">
+                    <span class="icon">⚠️</span> Data Anomalies <span class="badge-count" id="badge-anomalies">0</span>
+                </button>
+                <button class="nav-link" id="nav-email">
+                    <span class="icon">📧</span> Simulated Email Alert
+                </button>
+                <button class="nav-link" id="nav-po">
+                    <span class="icon">🧾</span> Purchase Orders
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-pill">
+                    <div class="status-pulse"></div>
+                    <div>
+                        <div style="font-weight: 600; color: white;">Job Server Online</div>
+                        <div style="font-size: 11px; color: var(--text-muted);">Real-time Stock Monitor</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-wrapper">
+            <!-- Header Bar -->
+            <header class="header-bar">
+                <div class="header-meta">
+                    <h1>Inventory Command Center</h1>
+                    <p>Automated backend stock analysis, priority classification & reorder automation</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-glow btn-glass" id="btn-run-job">
+                        <span class="icon">🔄</span> Re-scan CSV
+                    </button>
+                    <button class="btn-glow btn-primary-glow" id="btn-export-csv">
+                        <span class="icon">⬇️</span> Export Restock CSV
+                    </button>
+                </div>
+            </header>
+
+            <!-- Drag & Drop Custom CSV Banner -->
+            <div class="upload-zone" id="drop-zone">
+                <div class="upload-content">
+                    <div class="upload-icon">📂</div>
+                    <div class="upload-text">
+                        <h4>Drag & Drop Your Custom Stock CSV Here</h4>
+                        <p>Or click to select a local CSV file to test instant stock evaluation & reorder suggestions</p>
+                    </div>
+                </div>
+                <button class="btn-glow btn-glass" style="pointer-events: none;">Browse CSV File</button>
+                <input type="file" id="csv-file-input" accept=".csv" style="display: none;">
+            </div>
+
+            <!-- KPI Cards Grid -->
+            <section class="kpi-grid">
+                <div class="glass-panel kpi-card">
+                    <div class="kpi-icon-box blue">📦</div>
+                    <div class="kpi-details">
+                        <span>Total Items Scanned</span>
+                        <div class="kpi-number" id="kpi-total">0</div>
+                        <div class="kpi-subtext">Active SKUs evaluated</div>
+                    </div>
+                </div>
+
+                <div class="glass-panel kpi-card">
+                    <div class="kpi-icon-box red">🔴</div>
+                    <div class="kpi-details">
+                        <span>Critical Stockouts</span>
+                        <div class="kpi-number text-red" id="kpi-critical">0</div>
+                        <div class="kpi-subtext">&le; 25% threshold or Out-of-Stock</div>
+                    </div>
+                </div>
+
+                <div class="glass-panel kpi-card">
+                    <div class="kpi-icon-box yellow">🟡</div>
+                    <div class="kpi-details">
+                        <span>Low Stock Warnings</span>
+                        <div class="kpi-number text-yellow" id="kpi-low">0</div>
+                        <div class="kpi-subtext">Below reorder threshold</div>
+                    </div>
+                </div>
+
+                <div class="glass-panel kpi-card">
+                    <div class="kpi-icon-box green">⚡</div>
+                    <div class="kpi-details">
+                        <span>Units to Reorder</span>
+                        <div class="kpi-number text-green" id="kpi-reorder-qty">0</div>
+                        <div class="kpi-subtext">Target replenishment quantity</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Visualizations -->
+            <section class="analytics-grid">
+                <div class="glass-panel analytics-card">
+                    <div class="card-title-group">
+                        <h3>Stock Level Distribution</h3>
+                        <span>Priority Breakdown</span>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass-panel analytics-card">
+                    <div class="card-title-group">
+                        <h3>Top Items Requiring Reorder</h3>
+                        <span>Units to Purchase</span>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="reorderChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Restock Data Table -->
+            <section class="glass-panel table-panel" id="section-table">
+                <div class="table-toolbar">
+                    <div class="search-input-wrapper">
+                        <svg class="search-icon-svg" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <input type="text" id="search-input" placeholder="Search SKU, Item Name, Category...">
+                    </div>
+
+                    <div class="pill-filters">
+                        <button class="tab-pill active" data-filter="ALL">All Items</button>
+                        <button class="tab-pill" data-filter="RESTOCK">Restock Flagged (<span id="cnt-restock">0</span>)</button>
+                        <button class="tab-pill" data-filter="CRITICAL">🔴 Critical (<span id="cnt-critical">0</span>)</button>
+                        <button class="tab-pill" data-filter="LOW">🟡 Low (<span id="cnt-low">0</span>)</button>
+                        <button class="tab-pill" data-filter="OK">🟢 Healthy</button>
+                    </div>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="stock-table">
+                        <thead>
+                            <tr>
+                                <th>SKU ID</th>
+                                <th>Item Name</th>
+                                <th>Category</th>
+                                <th>Current Stock</th>
+                                <th>Threshold</th>
+                                <th>Target Stock</th>
+                                <th>Reorder Qty</th>
+                                <th>Priority Tier</th>
+                                <th>Status Note</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-table-body">
+                            <!-- Injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Email Preview Modal -->
+    <div class="overlay-modal" id="email-modal">
+        <div class="glass-panel modal-window">
+            <div class="modal-top">
+                <h3>📧 Automated Email Alert Preview</h3>
+                <button class="close-x" id="close-email-modal">&times;</button>
+            </div>
+            <div class="modal-content-area">
+                <div style="background: rgba(0,0,0,0.3); padding: 14px; border-radius: 8px; font-size: 13px; border: 1px solid var(--border-glass);">
+                    <div><strong>To:</strong> warehouse-purchasing@company.com</div>
+                    <div><strong>From:</strong> inventory-bot@company.com</div>
+                    <div><strong>Subject:</strong> <span id="email-subject-text">🚨 URGENT: Restock Needed</span></div>
+                </div>
+                <div class="code-box" id="email-preview-body"></div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-glow btn-glass" id="btn-copy-email">📋 Copy Email Body</button>
+                <button class="btn-glow btn-primary-glow" id="btn-send-simulated">🚀 Send Simulated Alert</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Anomalies Modal -->
+    <div class="overlay-modal" id="anomalies-modal">
+        <div class="glass-panel modal-window">
+            <div class="modal-top">
+                <h3>⚠️ Data Anomalies & Skipped Rows</h3>
+                <button class="close-x" id="close-anomalies-modal">&times;</button>
+            </div>
+            <div class="modal-content-area">
+                <p style="color: var(--text-secondary); font-size: 14px;">The following lines contained corrupt data, non-numeric values, or missing required fields and were safely bypassed:</p>
+                <div id="anomalies-list" style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;"></div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-glow btn-glass" id="btn-close-anomalies">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Purchase Orders Modal -->
+    <div class="overlay-modal" id="po-modal">
+        <div class="glass-panel modal-window" style="max-width: 820px;">
+            <div class="modal-top">
+                <h3>🧾 Draft Purchase Orders (PO Summary)</h3>
+                <button class="close-x" id="close-po-modal">&times;</button>
+            </div>
+            <div class="modal-content-area">
+                <p style="color: var(--text-secondary); font-size: 14px;">Automated purchase order recommendations grouped by department vendor category:</p>
+                <div id="po-cards-container" style="display: flex; flex-direction: column; gap: 14px; margin-top: 10px;"></div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-glow btn-glass" id="btn-copy-po-json">📋 Copy PO JSON</button>
+                <button class="btn-glow btn-primary-glow" id="btn-close-po">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

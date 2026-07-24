@@ -1,0 +1,102 @@
+{
+  "generated_at": "2026-07-24T21:31:12.341348",
+  "total_purchase_orders": 6,
+  "purchase_orders": [
+    {
+      "po_number": "PO-PERI-20260724",
+      "vendor_category": "Peripherals",
+      "created_at": "2026-07-24T21:31:12.341331",
+      "status": "DRAFT_PENDING_APPROVAL",
+      "items": [
+        {
+          "sku": "SKU-1002",
+          "item_name": "Mechanical Keyboard",
+          "current_quantity": 8,
+          "reorder_quantity": 17,
+          "priority": "LOW"
+        }
+      ],
+      "total_units_requested": 17
+    },
+    {
+      "po_number": "PO-ACCE-20260724",
+      "vendor_category": "Accessories",
+      "created_at": "2026-07-24T21:31:12.341337",
+      "status": "DRAFT_PENDING_APPROVAL",
+      "items": [
+        {
+          "sku": "SKU-1003",
+          "item_name": "USB-C Hub 7-in-1",
+          "current_quantity": 2,
+          "reorder_quantity": 28,
+          "priority": "CRITICAL"
+        }
+      ],
+      "total_units_requested": 28
+    },
+    {
+      "po_number": "PO-FURN-20260724",
+      "vendor_category": "Furniture",
+      "created_at": "2026-07-24T21:31:12.341340",
+      "status": "DRAFT_PENDING_APPROVAL",
+      "items": [
+        {
+          "sku": "SKU-1004",
+          "item_name": "Dual Monitor Arm",
+          "current_quantity": 0,
+          "reorder_quantity": 15,
+          "priority": "CRITICAL"
+        }
+      ],
+      "total_units_requested": 15
+    },
+    {
+      "po_number": "PO-AUDI-20260724",
+      "vendor_category": "Audio",
+      "created_at": "2026-07-24T21:31:12.341343",
+      "status": "DRAFT_PENDING_APPROVAL",
+      "items": [
+        {
+          "sku": "SKU-1005",
+          "item_name": "Noise Cancelling Headphones",
+          "current_quantity": -3,
+          "reorder_quantity": 23,
+          "priority": "CRITICAL"
+        }
+      ],
+      "total_units_requested": 23
+    },
+    {
+      "po_number": "PO-CABL-20260724",
+      "vendor_category": "Cables",
+      "created_at": "2026-07-24T21:31:12.341345",
+      "status": "DRAFT_PENDING_APPROVAL",
+      "items": [
+        {
+          "sku": "SKU-1006",
+          "item_name": "HDMI Cable 6ft",
+          "current_quantity": 5,
+          "reorder_quantity": 35,
+          "priority": "CRITICAL"
+        }
+      ],
+      "total_units_requested": 35
+    },
+    {
+      "po_number": "PO-VIDE-20260724",
+      "vendor_category": "Video",
+      "created_at": "2026-07-24T21:31:12.341346",
+      "status": "DRAFT_PENDING_APPROVAL",
+      "items": [
+        {
+          "sku": "SKU-1010",
+          "item_name": "4K Webcam with Mic",
+          "current_quantity": 4,
+          "reorder_quantity": 21,
+          "priority": "LOW"
+        }
+      ],
+      "total_units_requested": 21
+    }
+  ]
+}

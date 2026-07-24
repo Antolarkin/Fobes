@@ -1,0 +1,11 @@
+item_id,item_name,category,current_quantity,reorder_threshold,target_stock
+SKU-1001,Wireless Ergonomic Mouse,Peripherals,45,15,50
+SKU-1002,Mechanical Keyboard,Peripherals,8,10,25
+SKU-1003,USB-C Hub 7-in-1,Accessories,2,15,30
+SKU-1004,Dual Monitor Arm,Furniture,0,5,15
+SKU-1005,Noise Cancelling Headphones,Audio,-3,8,20
+SKU-1006,HDMI Cable 6ft,Cables,5,20,
+SKU-1007,Desk Mat XL,Accessories,N/A,10,30
+SKU-1008,,Peripherals,3,5,10
+SKU-1009,Standing Desk Converter,Furniture,12,5,15
+SKU-1010,4K Webcam with Mic,Video,4,12,25
